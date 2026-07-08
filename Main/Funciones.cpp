@@ -9,6 +9,29 @@
 using namespace std;
 
 //
+
+void pausar()
+
+{
+    cout << "\nPresione Enter para continuar...";
+    if (cin.peek() == '\n')
+        cin.ignore();
+    cin.get();
+}
+
+bool Invalido()
+{
+    if (cin.fail())
+    {
+        cin.clear(); // Limpia el estado de error de cin
+        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Descarta lo que el usuario escribió
+        cout << "\nEntrada invalida! Por favor, ingresa un numero entero.\n";
+        pausar(); // Reutiliza tu función pausar para que el usuario lea el error
+        return true; // Retorna true indicando que SÍ hubo un error
+    }
+    return false; // Retorna false si el usuario ingresó un número bien
+}
+
 int GenerarMenu()
 {
     int opcion;
@@ -41,28 +64,6 @@ int GenerarMenu()
     } while (opcion < 1 || opcion > 3);
 
     return opcion;
-}
-
-void pausar()
-
-{
-    cout << "\nPresione Enter para continuar...";
-    if (cin.peek() == '\n')
-        cin.ignore();
-    cin.get();
-}
-
-bool Invalido()
-{
-    if (cin.fail())
-    {
-        cin.clear(); // Limpia el estado de error de cin
-        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Descarta lo que el usuario escribió
-        cout << "\nEntrada invalida! Por favor, ingresa un numero entero.\n";
-        pausar(); // Reutiliza tu función pausar para que el usuario lea el error
-        return true; // Retorna true indicando que SÍ hubo un error
-    }
-    return false; // Retorna false si el usuario ingresó un número bien
 }
 
 string ListaPokemon[12] = {"Blastoise", "Gyarados", "Vaporeon", "Charizard", "Arcanine", "Flareon", "Venusaur", "Sceptile", "Leafeon", "Raichu", "Ampharos", "Jolteon"};
